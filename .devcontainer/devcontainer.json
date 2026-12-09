@@ -1,0 +1,15 @@
+{
+  "name": "First Agent Starter",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt",
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Gemini API key from Google AI Studio. Never put this in code or commit it."
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}
