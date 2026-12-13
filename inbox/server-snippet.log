@@ -1,0 +1,13 @@
+2026-12-08 02:00:01 INFO  backup-job: starting nightly backup
+2026-12-08 02:00:03 INFO  backup-job: source /srv/data, target /mnt/backup
+2026-12-08 02:04:17 WARN  disk: /mnt/backup is 91% full (42 GB free of 500 GB)
+2026-12-08 02:11:52 ERROR backup-job: write failed: No space left on device
+2026-12-08 02:11:52 INFO  backup-job: retry 1 of 3 in 60s
+2026-12-08 02:12:53 ERROR backup-job: retry 1 failed: No space left on device
+2026-12-08 02:12:53 INFO  backup-job: retry 2 of 3 in 60s
+2026-12-08 02:13:54 ERROR backup-job: retry 2 failed: No space left on device
+2026-12-08 02:13:54 INFO  backup-job: retry 3 of 3 in 60s
+2026-12-08 02:14:55 ERROR backup-job: retry 3 failed: No space left on device
+2026-12-08 02:14:55 ERROR backup-job: backup FAILED after 3 retries
+2026-12-08 02:14:56 WARN  alerts: alert email not sent (mail relay timeout)
+2026-12-08 06:30:00 INFO  disk: cleanup removed 3 old snapshots, /mnt/backup now 68% full

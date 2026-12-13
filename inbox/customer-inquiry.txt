@@ -1,0 +1,21 @@
+From: Lena Ortiz <lena.ortiz@example.com>
+Subject: Team pricing + quick demo?
+
+Hi there,
+
+I found your site through a LinkedIn post last week. I manage a
+customer support team of about 12 people at BrightPath, and we're
+looking at tools to help us keep track of requests and follow-ups.
+
+A few questions:
+1. Do you have team pricing for around 12 users? Is there a discount
+   if we pay yearly?
+2. Can it connect to our existing help desk (we use Zendesk)?
+3. We're hoping to decide before the end of the quarter.
+
+Could we set up a 15-minute demo sometime next week? Mornings
+Pacific time work best for me.
+
+Thanks,
+Lena
+Customer Support Manager, BrightPath

@@ -1,0 +1,18 @@
+standup - tues 9:05
+people: dana, marco, priya, jules (late)
+
+- dana: finished the login page fixes, pushing today
+  marco says still seeing the old button on staging?? check cache
+- priya: onboarding emails. draft done, needs review from marketing
+  ACTION priya send draft to sam by wed
+- jules: vendor contract for analytics tool. legal hasn't replied since last week
+  BLOCKER - can't start tracking setup until contract signed
+- marco: db backup job failed sunday night. reran monday, ok now
+  but nobody got the alert email. why?
+
+action items:
+* dana - clear staging cache + confirm button fix w/ marco
+* priya - send onboarding draft to sam (wed)
+* jules - ping legal again re: analytics contract, escalate to dana if no answer fri
+* marco - find out why backup alert email didn't send
+next standup: thurs 9:00

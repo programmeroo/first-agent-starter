@@ -1,0 +1,21 @@
+Ticket #48213
+Opened: Mon 8:42 AM
+From: Conference Room B / front desk
+Priority: Medium (raised by user: "please make high")
+
+Subject: Wi-Fi keeps dropping in Conf Room B + printer offline
+
+Details:
+During the 8:30 client call the Wi-Fi in Conference Room B dropped 3 times.
+Laptops show "connected, no internet" for about 30 seconds, then come back.
+Happens mostly in the afternoons too, says office manager.
+
+Also the printer next to Conf Room B (HP-B-02) shows offline since Friday.
+Restarting it didn't help. Print jobs from the front desk PC are stuck in queue.
+
+Notes from IT:
+- AP in Conf Room B is AP-2F-07, firmware last updated in August
+- Check if AP-2F-07 is on the same channel as the one across the hall
+- Printer: check if it got a new IP from DHCP after the weekend switch reboot
+
+Assigned to: (unassigned)
