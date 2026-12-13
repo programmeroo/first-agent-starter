@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """A tiny first agent: send one prompt to Gemini and print the reply.
 
-The API key comes from the GEMINI_API_KEY environment variable (a Codespaces
-secret, or GEMINI_API_KEY on your own machine). Never put the key in this file.
+The API key comes from the GEMINI_API_KEY Codespaces secret.
+Never put the key in this file.
 
 Optional: set GEMINI_MODEL to try a different Gemini model. The default is
 gemini-3.5-flash-lite, which Google lists as free of charge on the free tier.
@@ -18,10 +18,10 @@ DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 def load_env_file(path: Path = Path(__file__).resolve().parent / ".env") -> None:
-    """Load KEY=value lines from a local .env file, if the file exists.
+    """Load KEY=value lines from a .env file, if the file exists.
 
-    A value that is already set in the environment (a Codespaces secret or a
-    shell export) is always kept, so .env never overwrites it.
+    A value that is already set in the environment (such as a Codespaces
+    secret) is always kept, so .env never overwrites it.
     """
     if not path.is_file():
         return
@@ -90,7 +90,7 @@ def explain_api_error(error: Exception, model: str) -> str:
 
 
 def main() -> int:
-    load_env_file()  # Read a local .env file, if there is one.
+    load_env_file()  # Read a .env file, if there is one.
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print(

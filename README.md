@@ -1,6 +1,6 @@
 # First Agent Starter
 
-A tiny starter for your first AI agent. It runs in **GitHub Codespaces**, a ready-made coding room in your browser, so you do not have to install Python on your computer. You can also run it on your own computer in VS Code (see below).
+A tiny starter for your first AI agent. It runs in **GitHub Codespaces**, a ready-made coding room in your browser, so you do not have to install anything on your computer.
 
 ## What is in here
 
@@ -34,20 +34,6 @@ A tiny starter for your first AI agent. It runs in **GitHub Codespaces**, a read
    Watch the `[Step N/6]` lines: the agent lists the `inbox/` folder, reads each file, and then asks to save a report. When you see `Approve saving this file? (y/n):`, type `y` to save it to `output/triage-report.md`, or `n` to skip saving. This is the safety habit for this course: **make it ask before it acts.** The agent stops by itself after 6 steps.
 
 6. **Stop the codespace when you are done.** **Closing the browser tab does not stop it.** Go to [github.com/codespaces](https://github.com/codespaces), open the "..." menu next to the codespace, and click **Stop codespace**.
-
-## Running on your own computer with VS Code
-
-```bash
-git clone https://github.com/programmeroo/first-agent-starter.git
-cd first-agent-starter
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-export GEMINI_API_KEY=your-key
-python triage_agent.py
-```
-
-The `export` only lasts for that terminal window. Instead of `export`, you can also create a file named `.env` in this folder containing one line, `GEMINI_API_KEY=your-key`. Both scripts read it automatically. `.env` is already listed in `.gitignore`, so git will not commit it.
 
 ## Free Codespaces hours
 

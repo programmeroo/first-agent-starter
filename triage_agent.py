@@ -137,10 +137,10 @@ def run_tool(name: str, arguments: dict) -> str:
 
 
 def load_env_file(path: Path = Path(__file__).resolve().parent / ".env") -> None:
-    """Load KEY=value lines from a local .env file, if the file exists.
+    """Load KEY=value lines from a .env file, if the file exists.
 
-    A value that is already set in the environment (a Codespaces secret or a
-    shell export) is always kept, so .env never overwrites it.
+    A value that is already set in the environment (such as a Codespaces
+    secret) is always kept, so .env never overwrites it.
     """
     if not path.is_file():
         return
@@ -182,9 +182,8 @@ def explain_api_error(error: Exception, model: str) -> str:
     if code in (401, 403) or "api key not valid" in detail or "api_key_invalid" in detail:
         return (
             "Gemini did not accept your API key.\n"
-            "Check GEMINI_API_KEY: in Codespaces, the secret at "
-            "https://github.com/settings/codespaces (then restart the codespace); "
-            "on your own computer, run export GEMINI_API_KEY=your-key again."
+            "Check your GEMINI_API_KEY secret at https://github.com/settings/codespaces, "
+            "then stop and restart this codespace."
         )
     if code == 404 or "not found" in detail:
         return (
@@ -205,7 +204,7 @@ def explain_api_error(error: Exception, model: str) -> str:
 
 
 def main() -> int:
-    load_env_file()  # Read a local .env file, if there is one.
+    load_env_file()  # Read a .env file, if there is one.
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print(
@@ -216,8 +215,6 @@ def main() -> int:
             "  3. Name it exactly GEMINI_API_KEY and paste your key from Google AI Studio\n"
             "  4. Give only this repository access to the secret, then click 'Add secret'\n"
             "  5. Stop this codespace and start it again, then run: python triage_agent.py\n\n"
-            "On your own computer, set it in the terminal first:\n"
-            "  export GEMINI_API_KEY=your-key\n\n"
             "Never paste your key into this file or commit it to GitHub."
         )
         return 1
