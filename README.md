@@ -47,7 +47,7 @@ export GEMINI_API_KEY=your-key
 python triage_agent.py
 ```
 
-The `export` only lasts for that terminal window. Never put the key in a file inside this repo.
+The `export` only lasts for that terminal window. Instead of `export`, you can also create a file named `.env` in this folder containing one line, `GEMINI_API_KEY=your-key`. Both scripts read it automatically. `.env` is already listed in `.gitignore`, so git will not commit it.
 
 ## Free Codespaces hours
 

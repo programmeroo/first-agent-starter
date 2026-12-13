@@ -10,10 +10,34 @@ gemini-3.5-flash-lite, which Google lists as free of charge on the free tier.
 
 import os
 import sys
+from pathlib import Path
 
 from google import genai
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
+
+
+def load_env_file(path: Path = Path(__file__).resolve().parent / ".env") -> None:
+    """Load KEY=value lines from a local .env file, if the file exists.
+
+    A value that is already set in the environment (a Codespaces secret or a
+    shell export) is always kept, so .env never overwrites it.
+    """
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):]
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key:
+            os.environ.setdefault(key, value)
 
 
 def status_code_of(error: Exception):
@@ -66,6 +90,7 @@ def explain_api_error(error: Exception, model: str) -> str:
 
 
 def main() -> int:
+    load_env_file()  # Read a local .env file, if there is one.
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print(
